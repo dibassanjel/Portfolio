@@ -67,24 +67,25 @@ const milestones = [
     highlight: false,
   },
   {
-    id: 5,
-    date: 'Grinding',
+    {
+    id: 6,
+    date: 'Exploring',
     year: '2024',
     title: 'Leveling Up Daily',
     description:
-      'Actively improving across multiple fronts — deepening React skills, studying AI fundamentals, building a portfolio of real-world projects, and developing a consistent builder\'s mindset. The grind is intentional.',
-    tags: ['Web', 'AI Integration', 'Portfolio', 'Growth'],
-    emoji: '🚀',
-    color: 'from-orange-500 to-yellow-400',
-    bgColor: 'bg-orange-500/10',
-    borderColor: 'border-orange-500/25',
-    textColor: 'text-orange-400',
-    highlight: true,
+      'Looking forward to learn Artificial Intelligene and Machine Learning and always hungry for more Knowledge',
+    tags: ['Career', 'Open Source', 'Innovation', 'Impact'],
+    emoji: '🌟',
+    color: 'from-yellow-500 to-amber-400',
+    bgColor: 'bg-yellow-500/10',
+    borderColor: 'border-yellow-500/25',
+    textColor: 'text-yellow-400',
+    highlight: false,
   },
-  {
-    id: 6,
-    date: 'Future',
-    year: '2025+',
+ {
+    id: 5,
+    date: 'Transition',
+    year: '2025',
     title: 'The Vision — Build, Impact, Innovate',
     description:
       'Aiming to work on meaningful products, contribute to open source, and eventually build tools that help people. The journey is just beginning and the ambition is clear — create things that matter.',
@@ -97,21 +98,23 @@ const milestones = [
     highlight: false,
   },
 
-   {
-    id: 6,
-    date: 'Future',
-    year: '2026',
+
+ {
+    id: 4,
+    date: 'Grinding',
+    year: '2026+',
     title: 'The Era Of Artificial Intelligence',
     description:
-      'Looking forward to learn Artificial Intelligene and Machine Learning and always hungry for more Knowledge',
-    tags: ['Career', 'Open Source', 'Innovation', 'Impact'],
-    emoji: '🌟',
-    color: 'from-yellow-500 to-amber-400',
-    bgColor: 'bg-yellow-500/10',
-    borderColor: 'border-yellow-500/25',
-    textColor: 'text-yellow-400',
-    highlight: false,
+      'Actively improving across multiple fronts — deepening React skills, studying AI fundamentals, building a portfolio of real-world projects, and developing a consistent builder\'s mindset. The grind is intentional.',
+    tags: ['Web', 'AI Integration', 'Portfolio', 'Growth'],
+    emoji: '🚀',
+    color: 'from-orange-500 to-yellow-400',
+    bgColor: 'bg-orange-500/10',
+    borderColor: 'border-orange-500/25',
+    textColor: 'text-orange-400',
+    highlight: true,
   },
+
 ];
 
 function TimelineItem({
