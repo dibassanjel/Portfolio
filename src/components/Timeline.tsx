@@ -6,7 +6,7 @@ interface TimelineProps {
 }
 
 const milestones = [
-  {
+{
     id: 1,
     date: 'Early Start',
     year: '2022',
@@ -66,8 +66,7 @@ const milestones = [
     textColor: 'text-purple-400',
     highlight: false,
   },
-  {
-    {
+     {
     id: 6,
     date: 'Exploring',
     year: '2024',
@@ -82,7 +81,8 @@ const milestones = [
     textColor: 'text-yellow-400',
     highlight: false,
   },
- {
+  
+  {
     id: 5,
     date: 'Transition',
     year: '2025',
@@ -98,8 +98,7 @@ const milestones = [
     highlight: false,
   },
 
-
- {
+  {
     id: 4,
     date: 'Grinding',
     year: '2026+',
