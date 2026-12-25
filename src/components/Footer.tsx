@@ -10,6 +10,7 @@ const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Books', href: '#books' },
   { label: 'Timeline', href: '#timeline' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -29,7 +30,8 @@ export default function Footer({ darkMode }: FooterProps) {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    window.scrollTo({ top: 0, behavior });
   };
 
   return (

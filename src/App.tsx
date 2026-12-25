@@ -1,27 +1,22 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Books from './components/Books';
 import Timeline from './components/Timeline';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
-
-  useEffect(() => {
-    // Check for saved preference
+  const [darkMode, setDarkMode] = useState(() => {
     const savedMode = localStorage.getItem('darkMode');
-    if (savedMode !== null) {
-      setDarkMode(savedMode === 'true');
-    } else {
-      // Default to system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setDarkMode(prefersDark);
-    }
-  }, []);
+    return savedMode !== null
+      ? savedMode === 'true'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
 
   const toggleDarkMode = () => {
     const newMode = !darkMode;
@@ -30,21 +25,20 @@ export default function App() {
   };
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-500 ${
-        darkMode ? 'bg-gray-950 text-white' : 'bg-white text-gray-900'
-      }`}
-    >
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <main>
-        <Hero darkMode={darkMode} />
-        <About darkMode={darkMode} />
-        <Skills darkMode={darkMode} />
-        <Projects darkMode={darkMode} />
-        <Timeline darkMode={darkMode} />
-        <Contact darkMode={darkMode} />
-      </main>
-      <Footer darkMode={darkMode} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app-shell transition-colors duration-300" data-theme={darkMode ? 'dark' : 'light'}>
+        <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        <main>
+          <Hero darkMode={darkMode} />
+          <About darkMode={darkMode} />
+          <Skills darkMode={darkMode} />
+          <Projects darkMode={darkMode} />
+          <Books darkMode={darkMode} />
+          <Timeline darkMode={darkMode} />
+          <Contact darkMode={darkMode} />
+        </main>
+        <Footer darkMode={darkMode} />
+      </div>
+    </MotionConfig>
   );
 }

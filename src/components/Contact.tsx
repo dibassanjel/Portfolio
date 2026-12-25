@@ -306,19 +306,24 @@ export default function Contact({ darkMode }: ContactProps) {
               <form onSubmit={handleSubmit} className="space-y-4 relative">
                 {/* Name */}
                 <div>
-                  <label className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <label htmlFor="contact-name" className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                     Your Name *
                   </label>
                   <input
                     name="name"
+                    id="contact-name"
                     type="text"
+                    autoComplete="name"
+                    required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Dibas Sanjel"
                     className={inputClass('name')}
                   />
                   {errors.name && (
-                    <p className="text-red-400 text-xs mt-1 flex items-center gap-1">
+                    <p id="contact-name-error" className="text-red-400 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle size={10} /> {errors.name}
                     </p>
                   )}
@@ -326,19 +331,24 @@ export default function Contact({ darkMode }: ContactProps) {
 
                 {/* Email */}
                 <div>
-                  <label className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <label htmlFor="contact-email" className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                     Email Address *
                   </label>
                   <input
                     name="email"
+                    id="contact-email"
                     type="email"
+                    autoComplete="email"
+                    required
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
                     className={inputClass('email')}
                   />
                   {errors.email && (
-                    <p className="text-red-400 text-xs mt-1 flex items-center gap-1">
+                    <p id="contact-email-error" className="text-red-400 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle size={10} /> {errors.email}
                     </p>
                   )}
@@ -346,19 +356,23 @@ export default function Contact({ darkMode }: ContactProps) {
 
                 {/* Message */}
                 <div>
-                  <label className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+                  <label htmlFor="contact-message" className={`block text-xs font-semibold mb-2 ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
                     Message *
                   </label>
                   <textarea
                     name="message"
+                    id="contact-message"
                     rows={5}
+                    required
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Hi Dibas, I'd love to connect and discuss..."
                     className={`${inputClass('message')} resize-none`}
                   />
                   {errors.message && (
-                    <p className="text-red-400 text-xs mt-1 flex items-center gap-1">
+                    <p id="contact-message-error" className="text-red-400 text-xs mt-1 flex items-center gap-1">
                       <AlertCircle size={10} /> {errors.message}
                     </p>
                   )}
@@ -379,6 +393,8 @@ export default function Contact({ darkMode }: ContactProps) {
                   {formStatus === 'sending' ? (
                     <>
                       <motion.div
+                        role="status"
+                        aria-live="polite"
                         animate={{ rotate: 360 }}
                         transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
                         className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
